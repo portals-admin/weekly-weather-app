@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Weather Forecast</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1 class="app-title">
+        <span class="title-icon">&#9925;</span>
+        Weekly Weather
+      </h1>
+      <p class="app-subtitle">Enter a ZIP code to get your 5-day forecast</p>
+    </header>
+
+    <section class="search-section">
+      <form class="search-form" id="search-form" novalidate>
+        <div class="input-group">
+          <input
+            type="text"
+            id="zip-input"
+            class="zip-input"
+            placeholder="ZIP code (e.g. 90210)"
+            maxlength="10"
+            autocomplete="postal-code"
+            aria-label="ZIP code"
+          />
+          <select id="country-select" class="country-select" aria-label="Country">
+            <option value="US">US</option>
+            <option value="CA">CA</option>
+            <option value="GB">GB</option>
+            <option value="AU">AU</option>
+            <option value="DE">DE</option>
+            <option value="FR">FR</option>
+            <option value="JP">JP</option>
+            <option value="IN">IN</option>
+            <option value="BR">BR</option>
+            <option value="MX">MX</option>
+          </select>
+          <button type="submit" class="search-btn" id="search-btn" aria-label="Search weather">
+            <span class="btn-text">Search</span>
+            <span class="btn-icon">&#8594;</span>
+          </button>
+        </div>
+        <p class="input-error" id="input-error" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Loading State -->
+    <section class="loading-section hidden" id="loading-section" aria-live="polite" aria-label="Loading weather data">
+      <div class="loading-spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+      </div>
+      <p class="loading-text">Fetching forecast&hellip;</p>
+    </section>
+
+    <!-- Error State -->
+    <section class="error-section hidden" id="error-section" role="alert" aria-live="assertive">
+      <div class="error-card">
+        <span class="error-icon">&#9888;</span>
+        <h2 class="error-title">Something went wrong</h2>
+        <p class="error-message" id="error-message"></p>
+        <button class="retry-btn" id="retry-btn">Try Again</button>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results-section hidden" id="results-section">
+      <div class="location-header">
+        <h2 class="location-name" id="location-name"></h2>
+        <p class="location-meta" id="location-meta"></p>
+      </div>
+
+      <div class="current-weather" id="current-weather">
+        <div class="current-main">
+          <img class="current-icon" id="current-icon" src="" alt="" />
+          <div class="current-temps">
+            <span class="current-temp" id="current-temp"></span>
+            <span class="current-feels" id="current-feels"></span>
+          </div>
+        </div>
+        <div class="current-details">
+          <div class="detail-item">
+            <span class="detail-label">Condition</span>
+            <span class="detail-value" id="current-condition"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Humidity</span>
+            <span class="detail-value" id="current-humidity"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Wind</span>
+            <span class="detail-value" id="current-wind"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Visibility</span>
+            <span class="detail-value" id="current-visibility"></span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="forecast-heading">5-Day Forecast</h3>
+      <div class="forecast-grid" id="forecast-grid"></div>
+
+      <div class="units-toggle">
+        <button class="units-btn active" id="btn-f" data-unit="imperial">°F</button>
+        <button class="units-btn" id="btn-c" data-unit="metric">°C</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>
+        Powered by
+        <a href="https://openweathermap.org" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
